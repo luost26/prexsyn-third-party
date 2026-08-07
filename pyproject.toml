@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prexsyn-third-party"
+version = "0.1"
+description = "Third-party Python components used by PrexSyn."
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["guacamol"]
+include = ["guacamol", "guacamol.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+guacamol = ["py.typed"]
+"guacamol.data" = ["*.smiles"]

@@ -1,6 +1,8 @@
 name: Build and publish
 
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
 
@@ -36,6 +38,7 @@ jobs:
 
   publish:
     name: Publish distributions to PyPI
+    if: github.event_name == 'release' && github.event.action == 'published'
     needs: build
     runs-on: ubuntu-latest
     environment:
